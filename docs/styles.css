@@ -1484,3 +1484,41 @@ footer {
 @media(max-width:1100px) { .links { gap: 13px; }.links a { font-size: 12px; } }
 @media(max-width:920px) { .shelter-hero-grid,.shelter-section-head,.shelter-season-grid { grid-template-columns: 1fr; gap: 28px; }.foundation-grid { grid-template-columns: repeat(2,1fr); }.budget-board { grid-template-columns: 1fr; }.budget-plus { text-align: center; }.shelter-checklist { grid-template-columns: repeat(2,1fr); }.nav { height: auto; min-height: 78px; padding: 10px 0; }.links { overflow-x: auto; justify-content: flex-start; padding: 10px 2px; scrollbar-width: thin; }.links a { flex: 0 0 auto; white-space: nowrap; } }
 @media(max-width:620px) { .shelter-hero { padding: 62px 0 78px; }.shelter-hero h1 { font-size: 40px; }.shelter-actions { flex-direction: column; }.shelter-actions .btn { text-align: center; }.source-banner,.legal-alert { grid-template-columns: auto 1fr; }.source-banner a,.legal-alert a { grid-column: 2; }.shelter-section { padding-top: 60px; padding-bottom: 60px; }.shelter-compare,.foundation-grid,.shelter-checklist { grid-template-columns: 1fr; }.budget-board ul { grid-template-columns: repeat(2,1fr); }.shelter-sketch { min-height: 280px; }.brand { flex: 0 0 auto; } }
+
+/* ===== 2026-12: gallery lightbox, calendar filter status, focus polish ===== */
+.photo-open{display:block;width:100%;border:0;padding:0;margin:0;background:none;cursor:zoom-in;text-align:inherit;font:inherit;border-radius:inherit;overflow:hidden}
+.photo-open img{transition:transform .35s ease}
+.photo-open:hover img,.photo-open:focus-visible img{transform:scale(1.03)}
+.photo-open:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.photo-card{transition:transform .22s ease,box-shadow .22s ease}
+
+.photo-lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,26,20,.92);backdrop-filter:blur(6px);color:#fff}
+.photo-lightbox[hidden]{display:none!important}
+body.pl-open{overflow:hidden}
+.pl-figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(1200px,100%);max-height:100%}
+.pl-figure img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0f1712}
+.pl-figure figcaption{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;font-size:13px;color:#e2e9df;flex-wrap:wrap}
+.pl-counter{font-variant-numeric:tabular-nums;color:#a9b6ab;font-size:12px}
+.pl-close,.pl-nav{position:absolute;border:1px solid rgba(255,255,255,.28);background:rgba(18,30,23,.72);color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .18s,transform .18s}
+.pl-close:hover,.pl-nav:hover{background:rgba(255,255,255,.22)}
+.pl-close{top:16px;right:16px;width:44px;height:44px;font-size:18px}
+.pl-nav{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:24px;line-height:1}
+.pl-prev{left:max(10px,2.5vw)}
+.pl-next{right:max(10px,2.5vw)}
+.pl-original{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.pl-original:hover{background:rgba(255,255,255,.24)}
+
+.calendar-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;flex-wrap:wrap}
+.crop-result-count{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+.filter-reset{border:1px solid rgba(40,79,61,.22);background:#fff;color:var(--green);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer}
+.filter-reset:hover{background:#eef4e8}
+.filter-reset:focus-visible,.photo-open:focus-visible{outline:3px solid rgba(40,79,61,.45);outline-offset:2px}
+
+@media (max-width:700px){
+  .pl-figure img{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);border-radius:12px}
+  .pl-close{top:10px;right:10px;width:40px;height:40px}
+  .pl-nav{width:42px;height:42px;font-size:21px}
+}
+@media (prefers-reduced-motion: reduce){
+  .photo-lightbox,.photo-open img,.photo-open{transition:none!important;animation:none!important}
+}

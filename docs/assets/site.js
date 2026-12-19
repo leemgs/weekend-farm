@@ -228,6 +228,7 @@
     var input = document.getElementById('wf-gate-input');
     var submit = document.getElementById('wf-gate-submit');
     var code = typeof codeArg === 'string' ? codeArg : (input ? input.value : '');
+    code = String(code || '').trim();
 
     if (!code) { setMessage('접속 코드를 입력해 주세요.'); return Promise.resolve(false); }
     if (submit) submit.disabled = true;

@@ -8,7 +8,8 @@
   const TOKEN_KEY = 'weekend_farm_github_token';
   const CATEGORIES = ['아지트', '텃밭', '바베큐', '농기구'];
   const ALLOWED = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
-  let token = sessionStorage.getItem(TOKEN_KEY) || '';
+  let token = '';
+  try { token = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (error) { token = ''; }
 
   const $ = (id) => document.getElementById(id);
   const repoPath = (path = '') => `/repos/${REPO.owner}/${REPO.name}${path ? `/${path}` : ''}`;
@@ -345,7 +346,7 @@
         ? `All ${total} photos stored in GitHub${overwriteCount ? ` (${overwriteCount} overwritten)` : ''}${skipped.length ? ` · ${skipped.length} skipped` : ''}. Pages may take a moment to update.`
         : `총 ${total}장 GitHub 저장 완료${overwriteCount ? ` (덮어쓰기 ${overwriteCount}장)` : ''}${skipped.length ? ` · 취소 ${skipped.length}장` : ''}. Pages 반영에는 잠시 시간이 걸릴 수 있습니다.`;
       showUploadProgress(result);
-      if (selectedYear !== 'auto') await refreshAdminList();
+      await refreshAdminList();
       window.dispatchEvent(new Event('farm-gallery-updated'));
     } catch (error) {
       showUploadProgress(error.message, true);
@@ -359,7 +360,10 @@
       const input = document.createElement('input');
       input.type = 'file';
       input.accept = accept;
-      input.onchange = () => resolve(input.files[0] || null);
+      let settled = false;
+      const finish = (value) => { if (!settled) { settled = true; resolve(value); } };
+      input.onchange = () => finish(input.files[0] || null);
+      input.addEventListener('cancel', () => finish(null), { once: true });
       input.click();
     });
   }
@@ -405,6 +409,7 @@
       }, [{ path: newPath, blobSha: image.sha }, { path: oldPath, remove: true }], `Rename farm photo ${image.name} to ${name}`);
       status('파일 이름을 변경했습니다.');
       await refreshAdminList();
+      window.dispatchEvent(new Event('farm-gallery-updated'));
     } catch (error) { status(error.message, true); }
   }
 
@@ -447,6 +452,24 @@
   function init() {
     const now = new Date().getFullYear();
     const english = window.FarmI18n?.language === 'en';
+    let opener = null;
+    const openAdminDialog = () => {
+      opener = document.activeElement;
+      $('adminOverlay').hidden = false;
+      const closeButton = $('closeAdmin');
+      if (closeButton) closeButton.focus();
+      if (token) connect();
+    };
+    const closeAdminDialog = () => {
+      $('adminOverlay').hidden = true;
+      if (opener && typeof opener.focus === 'function') opener.focus();
+    };
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !$('adminOverlay').hidden) {
+        event.preventDefault();
+        closeAdminDialog();
+      }
+    });
     $('adminCategory').innerHTML = [
       ['아지트', english ? 'Retreat' : '아지트'], ['텃밭', english ? 'Garden' : '텃밭'],
       ['바베큐', english ? 'Barbecue' : '바베큐'], ['농기구', english ? 'Farm Tools' : '농기구']
@@ -454,9 +477,9 @@
     $('adminYear').innerHTML = `<option value="auto">${english ? 'Detect year automatically' : '연도 자동 감지'}</option>` +
       Array.from({ length: 12 }, (_, index) => now + 2 - index)
         .map((year) => `<option value="${year}">${english ? `${year} manual` : `${year}년 직접 선택`}</option>`).join('');
-    $('openAdmin').onclick = () => { $('adminOverlay').hidden = false; if (token) connect(); };
-    $('closeAdmin').onclick = () => { $('adminOverlay').hidden = true; };
-    $('adminOverlay').onclick = (event) => { if (event.target === $('adminOverlay')) $('adminOverlay').hidden = true; };
+    $('openAdmin').onclick = openAdminDialog;
+    $('closeAdmin').onclick = closeAdminDialog;
+    $('adminOverlay').onclick = (event) => { if (event.target === $('adminOverlay')) closeAdminDialog(); };
     $('connectGithub').onclick = connect;
     $('disconnectGithub').onclick = () => {
       token = '';

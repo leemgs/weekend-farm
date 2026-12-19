@@ -188,21 +188,126 @@ function renderCalendar() {
 
   const searchInput = document.querySelector('#cropSearch');
   const categorySelect = document.querySelector('#cropCategory');
+  const resultCount = document.querySelector('#cropResultCount');
+  const resetButton = document.querySelector('#cropReset');
+  const rows = [...document.querySelectorAll('.crop-row')];
   const applyCropFilters = () => {
     const query = searchInput.value.trim().toLocaleLowerCase();
     const selectedCategory = categorySelect.value;
-    document.querySelectorAll('.crop-row').forEach((row) => {
+    let shown = 0;
+    rows.forEach((row) => {
       const matchesSearch = !query || row.dataset.name.includes(query);
       const matchesCategory = !selectedCategory || row.dataset.category === selectedCategory;
-      row.classList.toggle('is-hidden', !matchesSearch || !matchesCategory);
+      const visible = matchesSearch && matchesCategory;
+      row.classList.toggle('is-hidden', !visible);
+      if (visible) shown += 1;
     });
+    if (resultCount) {
+      resultCount.textContent = translate('cropResultCount', '{count}개 작물 표시').replace('{count}', shown);
+    }
   };
   searchInput.addEventListener('input', applyCropFilters);
   categorySelect.addEventListener('change', applyCropFilters);
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      searchInput.value = '';
+      categorySelect.value = '';
+      applyCropFilters();
+      searchInput.focus();
+    });
+  }
+  applyCropFilters();
 }
 
 const params = new URLSearchParams(location.search);
 const category = params.get('category') || document.body.dataset.category || '아지트';
+
+/* ---------- 사진 크게 보기 (라이트박스) ---------- */
+function createPhotoLightbox() {
+  const overlay = document.createElement('div');
+  overlay.className = 'photo-lightbox';
+  overlay.hidden = true;
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', translate('photoViewer', '사진 크게 보기'));
+  overlay.innerHTML = '<button type="button" class="pl-close" aria-label="닫기">✕</button>'
+    + '<button type="button" class="pl-nav pl-prev" aria-label="이전 사진">‹</button>'
+    + '<figure class="pl-figure"><img alt=""><figcaption><span class="pl-caption"></span><span class="pl-counter"></span></figcaption></figure>'
+    + '<button type="button" class="pl-nav pl-next" aria-label="다음 사진">›</button>'
+    + '<a class="pl-original" target="_blank" rel="noopener noreferrer"></a>';
+  document.body.appendChild(overlay);
+
+  const img = overlay.querySelector('img');
+  const caption = overlay.querySelector('.pl-caption');
+  const counter = overlay.querySelector('.pl-counter');
+  const original = overlay.querySelector('.pl-original');
+  const closeButton = overlay.querySelector('.pl-close');
+  const prevButton = overlay.querySelector('.pl-prev');
+  const nextButton = overlay.querySelector('.pl-next');
+  original.textContent = translate('openOriginal', '원본 열기 ↗');
+  let items = [];
+  let index = 0;
+  let lastFocus = null;
+  let touchStartX = null;
+
+  function render() {
+    const photo = items[index];
+    if (!photo) return;
+    const url = encodeURI(photo.path);
+    img.src = url;
+    img.alt = `${photo.year} ${displayCategory(photo.category)} ${photo.name.replace(/\.[^.]+$/, '')}`;
+    caption.textContent = `${photo.name.replace(/\.[^.]+$/, '')} · ${photo.year} ${displayCategory(photo.category)}`;
+    counter.textContent = `${index + 1} / ${items.length}`;
+    original.href = url;
+    const multiple = items.length > 1;
+    prevButton.hidden = !multiple;
+    nextButton.hidden = !multiple;
+  }
+
+  function close() {
+    overlay.hidden = true;
+    document.body.classList.remove('pl-open');
+    img.removeAttribute('src');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  function open(photos, startIndex) {
+    items = photos;
+    index = startIndex;
+    lastFocus = document.activeElement;
+    render();
+    overlay.hidden = false;
+    document.body.classList.add('pl-open');
+    closeButton.focus();
+  }
+
+  function step(delta) {
+    if (items.length < 2) return;
+    index = (index + delta + items.length) % items.length;
+    render();
+  }
+
+  closeButton.addEventListener('click', close);
+  prevButton.addEventListener('click', () => step(-1));
+  nextButton.addEventListener('click', () => step(1));
+  overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
+  overlay.addEventListener('touchstart', (event) => {
+    touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+  overlay.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+    touchStartX = null;
+  }, { passive: true });
+  document.addEventListener('keydown', (event) => {
+    if (overlay.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+  });
+  return { open, close };
+}
 
 async function initGallery() {
   const grid = document.querySelector('#galleryGrid');
@@ -218,6 +323,7 @@ async function initGallery() {
   const pageStatus = document.querySelector('#galleryPageStatus');
   const yearFilter = document.querySelector('#galleryYearFilter');
   const yearFilterSummary = document.querySelector('#yearFilterSummary');
+  const lightbox = createPhotoLightbox();
   let photos = [];
   let filteredPhotos = [];
   let currentPage = 1;
@@ -249,19 +355,27 @@ async function initGallery() {
     visiblePhotos.forEach((photo) => {
       const card = document.createElement('article');
       card.className = 'photo-card';
+      const titleText = photo.name.replace(/\.[^.]+$/, '');
       const image = document.createElement('img');
       image.src = encodeURI(photo.path);
-      image.alt = photo.name;
+      image.alt = `${photo.year} ${displayCategory(photo.category)} ${titleText}`;
       image.loading = 'lazy';
+      image.decoding = 'async';
+      const openButton = document.createElement('button');
+      openButton.type = 'button';
+      openButton.className = 'photo-open';
+      openButton.setAttribute('aria-label', `${translate('photoViewer', '사진 크게 보기')}: ${titleText}`);
+      openButton.append(image);
+      openButton.addEventListener('click', () => lightbox.open(filteredPhotos, filteredPhotos.indexOf(photo)));
       const info = document.createElement('div');
       info.className = 'photo-info';
       const title = document.createElement('strong');
-      title.textContent = photo.name.replace(/\.[^.]+$/, '');
+      title.textContent = titleText;
       const meta = document.createElement('div');
       meta.className = 'photo-meta';
       meta.textContent = isEnglish() ? `${photo.year} · ${displayCategory(photo.category)}` : `${photo.year}년 · ${photo.category}`;
       info.append(title, meta);
-      card.append(image, info);
+      card.append(openButton, info);
       grid.append(card);
     });
   }
@@ -287,7 +401,11 @@ async function initGallery() {
       currentPage = 1;
       renderPage();
     } catch (error) {
-      grid.innerHTML = `<div class="empty">${error.message}</div>`;
+      grid.replaceChildren();
+      const box = document.createElement('div');
+      box.className = 'empty';
+      box.textContent = error && error.message ? error.message : translate('loadError', '사진 목록을 불러오지 못했습니다.');
+      grid.append(box);
     }
   }
 

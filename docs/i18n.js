@@ -51,11 +51,14 @@
       tokenHelp: 'Enter a fine-grained token with <b>Contents: Read and write</b> access to this repository. It is kept only in this tab’s <code>sessionStorage</code> and is never committed.',
       manageTitle: '2. Manage Photos', manageHelp: 'Choose a category to list existing photos from every year with edit, rename, and delete actions. New-photo years are detected from EXIF date, filename, then modified date. Editing can replace both the image and its stored filename.',
       autoYear: 'Detect year automatically', choosePhotos: 'Choose photos', saveGithub: 'Save to GitHub',
-      perPage: 'Photos per page', byYear: 'By year', previous: 'Previous', next: 'Next', pageOf: 'Page {current} of {total} · {count} photos'
+      perPage: 'Photos per page', byYear: 'By year', previous: 'Previous', next: 'Next', pageOf: 'Page {current} of {total} · {count} photos', openOriginal: 'Open original ↗', photoViewer: 'View photo', cropResultCount: '{count} crops shown', resetFilters: 'Reset filters'
     }
   };
 
-  let language = localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'ko';
+  const readLanguage = () => {
+    try { return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'ko'; } catch (error) { return 'ko'; }
+  };
+  let language = readLanguage();
   const t = (key, fallback = '') => messages[language]?.[key] || fallback;
 
   function apply() {
@@ -79,13 +82,29 @@
       button.classList.toggle('active', button.dataset.lang === language);
       button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
-    document.title = language === 'en' ? `Weekend Farm Retreat${location.pathname.includes('dashboard') ? ' | Dashboard' : location.pathname.includes('calendar') ? ' | Calendar' : location.pathname.includes('gallery') ? ' | Photo Album' : ''}` : document.title;
+    if (language === 'en') {
+      const titles = {
+        '': 'Weekend Farm Retreat', 'index.html': 'Weekend Farm Retreat',
+        'dashboard.html': 'Weekend Farm Retreat | Dashboard',
+        'calendar.html': 'Weekend Farm Retreat | Calendar',
+        'gallery.html': 'Weekend Farm Retreat | Photo Album',
+        'certifications.html': 'Weekend Farm Retreat | Certifications',
+        'climate.html': 'Weekend Farm Retreat | Climate Crisis',
+        'edu-center.html': 'Weekend Farm Retreat | Education Center',
+        'farm-shelter.html': 'Weekend Farm Retreat | Farm Shelter',
+        'agri-stocks.html': 'Weekend Farm Retreat | Agri Stocks',
+        'smart-farm.html': 'Weekend Farm Retreat | Smart Farm'
+      };
+      const name = location.pathname.split('/').pop() || 'index.html';
+      if (titles[name]) document.title = titles[name];
+    }
     window.dispatchEvent(new CustomEvent('farm-language-change', { detail: { language } }));
   }
 
   function setLanguage(next) {
     language = next === 'en' ? 'en' : 'ko';
-    localStorage.setItem(STORAGE_KEY, language);
+    try { localStorage.setItem(STORAGE_KEY, language); } catch (error) {}
+    try { sessionStorage.setItem('weekend_farm_scroll', String(window.scrollY || 0)); } catch (error) {}
     location.reload();
   }
 
@@ -93,5 +112,12 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.language-toggle button').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
     apply();
+    try {
+      const savedScroll = sessionStorage.getItem('weekend_farm_scroll');
+      if (savedScroll !== null) {
+        sessionStorage.removeItem('weekend_farm_scroll');
+        window.scrollTo(0, Number(savedScroll) || 0);
+      }
+    } catch (error) {}
   });
 })();
