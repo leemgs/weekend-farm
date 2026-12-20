@@ -133,7 +133,7 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && header.classList.contains('nav-open')) setOpen(false);
     });
-    window.addEventListener('resize', () => { if (window.innerWidth > 1200) setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1280) setOpen(false); });
   }
 
   window.FarmI18n = { get language() { return language; }, t, apply, setLanguage };

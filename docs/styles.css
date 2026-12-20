@@ -353,7 +353,7 @@ p { margin-top: 0; }
   .links > .nav-cta { margin-left: 6px; }
   .language-toggle { margin-left: 6px; }
 }
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .nav-toggle { display: flex; }
   .links {
     display: none;
@@ -1747,7 +1747,7 @@ body.pl-open { overflow: hidden; }
 .sketch-deck { position: absolute; left: 9%; top: 58%; width: 55%; padding: 11px; background: repeating-linear-gradient(90deg, #B08A5C 0 18px, #9E7A4E 18px 20px); color: #fff; font-size: 10px; text-align: center; }
 .sketch-field { position: absolute; right: 7%; bottom: 10%; width: 30%; height: 30%; padding-top: 12px; border-radius: 50% 20%; background: repeating-linear-gradient(105deg, #3D6444 0 10px, #7C9A68 10px 18px); color: #fff; font-size: 11px; text-align: center; }
 .sketch-water { position: absolute; left: 7%; bottom: 8%; display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; background: #6E9DAE; color: #fff; font-size: 10px; }
-.shelter-sketch > small { position: absolute; right: 22px; top: 57%; color: #F2F7F0; font-family: var(--font-sans); font-weight: 700; font-size: 11px; }
+.shelter-sketch > small { position: absolute; right: 22px; top: 57%; color: #4F5C54; font-family: var(--font-sans); font-weight: 700; font-size: 11px; }
 
 .source-banner {
   position: relative;
