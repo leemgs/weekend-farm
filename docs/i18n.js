@@ -117,9 +117,29 @@
     location.reload();
   }
 
+  function initNavToggle() {
+    const toggle = document.querySelector('.nav-toggle');
+    const header = toggle && toggle.closest('.site-header');
+    if (!toggle || !header) return;
+    const setOpen = (open) => {
+      header.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open
+        ? (language === 'en' ? 'Close menu' : '메뉴 닫기')
+        : (language === 'en' ? 'Open menu' : '메뉴 열기'));
+    };
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
+    header.querySelectorAll('.links a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('nav-open')) setOpen(false);
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1200) setOpen(false); });
+  }
+
   window.FarmI18n = { get language() { return language; }, t, apply, setLanguage };
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.language-toggle button').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+    initNavToggle();
     apply();
     try {
       const savedScroll = sessionStorage.getItem('weekend_farm_scroll');

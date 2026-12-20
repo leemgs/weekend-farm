@@ -3,34 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F3A2E">
   <title>주말농장 아지트</title>
   <meta name="description" content="흙을 만지고 계절을 기록하는 우리만의 주말농장 아지트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <!-- Watercolor SVG filter definitions (수채화풍 텍스처) -->
-  <svg class="wc-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="wc-edge" x="-25%" y="-25%" width="150%" height="150%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.015" numOctaves="3" seed="7" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <filter id="wc-edge-soft" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.02" numOctaves="2" seed="4" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <filter id="wc-scene" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="11" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
 
   <header class="site-header">
     <nav class="nav shell" aria-label="주요 메뉴">
       <a class="brand" href="index.html" aria-label="주말농장 아지트 홈">
-        <span class="brand-mark" aria-hidden="true">♧</span>
+        <span class="brand-mark" aria-hidden="true">葉</span>
         <span>주말농장 아지트<small>WEEKEND FARM RETREAT</small></span>
       </a>
       <div class="links">
@@ -39,14 +27,12 @@
         <a href="gallery.html" data-i18n="gallery">사진첩</a><a href="agri-stocks.html" data-i18n="agriStocks">농산물 주식</a><a href="smart-farm.html" data-i18n="smartFarm">스마트 팜</a><a href="edu-center.html" data-i18n="eduCenter">교육센터 창업</a><a href="farm-shelter.html" data-i18n="farmShelter">농막·체류형 쉼터</a><a href="certifications.html" data-i18n="certifications">자격증</a><a href="climate.html" data-i18n="climate">기후위기</a>
         <a class="nav-cta" href="gallery.html" data-i18n="record">기록 남기기</a><div class="language-toggle" aria-label="언어 선택"><button type="button" data-lang="ko">한글</button><button type="button" data-lang="en">EN</button></div>
       </div>
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </header>
 
   <main>
-    <section class="storybook-hero">
-      <div class="cloud cloud-one" aria-hidden="true"></div>
-      <div class="cloud cloud-two" aria-hidden="true"></div>
-      <div class="breeze-leaves" aria-hidden="true"><i>◆</i><i>◆</i><i>◆</i><i>◆</i></div>
+    <section class="hero-section" aria-label="주말농장 아지트 소개">
       <div class="hero shell">
         <div class="hero-copy-wrap">
           <span class="eyebrow">A tiny farm, a slower weekend</span>
@@ -64,55 +50,38 @@
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="언덕 위 주말농장 풍경 일러스트">
-          <svg class="farm-scene" viewBox="0 0 680 600" role="img" aria-labelledby="scene-title scene-desc">
-            <title id="scene-title">언덕 위의 작은 주말농장</title>
-            <desc id="scene-desc">푸른 언덕과 숲 사이에 빨간 지붕 오두막과 가지런한 텃밭이 있는 평화로운 풍경</desc>
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8d8df"/><stop offset="1" stop-color="#e8ddae"/></linearGradient>
-              <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8baa68"/><stop offset="1" stop-color="#557b50"/></linearGradient>
-              <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
-            </defs>
-            <rect width="680" height="600" rx="300" fill="url(#sky)"/>
-            <circle cx="535" cy="105" r="48" fill="#f6d982" opacity=".88"/>
-            <g fill="#f8f0d0" opacity=".75" filter="url(#soft)"><ellipse cx="155" cy="125" rx="73" ry="22"/><ellipse cx="110" cy="138" rx="42" ry="18"/><ellipse cx="200" cy="139" rx="46" ry="17"/></g>
-            <path d="M0 325 Q110 235 222 325T450 305T680 290V600H0Z" fill="#9db77a"/>
-            <path d="M0 405 Q115 300 255 385T500 365T680 350V600H0Z" fill="url(#hill)"/>
-            <g fill="#3d6948"><path d="M40 370l34-102 34 102z"/><path d="M78 375l28-85 30 85z"/><path d="M565 350l31-100 35 100z"/><path d="M610 365l29-90 31 90z"/></g>
-            <path d="M395 600 Q350 505 413 423 Q446 385 483 370" fill="none" stroke="#d5bd83" stroke-width="48" opacity=".9"/>
-            <g transform="translate(260 270)"><rect x="0" y="68" width="175" height="125" rx="5" fill="#e5c78e"/><path d="M-22 78L88 0l111 78z" fill="#b34f3c"/><path d="M-6 69L88 12l93 57" fill="none" stroke="#7f382f" stroke-width="7"/><rect x="67" y="117" width="45" height="76" rx="22 22 0 0" fill="#496552"/><rect x="18" y="104" width="35" height="40" fill="#8db8bd" stroke="#fff0c8" stroke-width="6"/><rect x="126" y="104" width="35" height="40" fill="#8db8bd" stroke="#fff0c8" stroke-width="6"/><rect x="135" y="17" width="20" height="46" fill="#6f4d3b"/><path d="M143 10q-20-28 10-38q22 17 2 38" fill="#f2ead1" opacity=".7"/></g>
-            <g stroke-linecap="round"><path d="M70 475q110-55 220 0" fill="none" stroke="#5c4934" stroke-width="50"/><path d="M72 470q110-54 215 0" fill="none" stroke="#a77548" stroke-width="12"/><path d="M84 455l12-25m20 17l8-27m26 17l9-28m28 22l7-27m28 23l5-25m28 28l3-22" stroke="#6b914a" stroke-width="7"/></g>
-            <g fill="#fff3bc"><circle cx="91" cy="425" r="5"/><circle cx="155" cy="408" r="5"/><circle cx="221" cy="402" r="5"/></g>
-            <g aria-hidden="true"><path d="M476 453v72M445 486h66" stroke="#fff4cc" stroke-width="7" stroke-linecap="round"/><path d="M446 467q28-18 59 0M447 500q28-18 58 0" fill="none" stroke="#d49b61" stroke-width="8" stroke-linecap="round"/><g fill="#fff4a8"><circle cx="528" cy="446" r="6"/><circle cx="552" cy="468" r="5"/><circle cx="501" cy="535" r="5"/></g><g fill="#f28a70"><circle cx="540" cy="432" r="5"/><circle cx="567" cy="458" r="6"/><circle cx="525" cy="546" r="6"/></g></g>
-            <g fill="#263f34"><path d="M510 215q17-13 34 0-18-5-17 10-3-13-17-10z"/><path d="M465 170q12-9 24 0-12-3-12 8-2-9-12-8z"/></g>
-          </svg>
-          <div class="floating-card weather-card"><span>☀</span><div><small data-i18n="ourFarm">우리 농장</small><strong data-i18n="location">화성시 우정읍</strong></div></div>
+        <figure class="hero-figure do2chon-figure">
+          <div class="hero-photo-frame">
+            <img src="assets/5do2chon-main.jpg" width="1365" height="2048" alt="눈 쌓인 한옥 마을에서 볏짚 더미 뒤에 숨은 세 아이, 닭장과 참새를 기다리며 긴 줄로 받쳐 둔 바구니가 있는 겨울 시골 그림" decoding="async">
+            <div class="floating-card weather-card" aria-label="우리 농장 위치">
+              <span aria-hidden="true">☀</span>
+              <div><small data-i18n="ourFarm">우리 농장</small><strong data-i18n="location">화성시 우정읍</strong></div>
+            </div>
+          </div>
+          <figcaption>
+            <strong data-i18n="do2chonCaptionTitle">볏짚 뒤에 숨은 세 아이, 그리운 시골의 겨울 오후</strong>
+            <span data-i18n="do2chonCaption">이 한 장의 그림이 5도2촌 · 농막 · 체류형 쉼터(2025.01 시행) · 주말농장을 시작하는 이유를 모두 설명합니다.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="do2chon-story" aria-labelledby="do2chonTitle">
+      <div class="shell do2chon-grid">
+        <div class="do2chon-copy">
+          <span class="eyebrow" data-i18n="do2chonEyebrow">WHY 5도2촌 · 한 장의 그림</span>
+          <h2 id="do2chonTitle" data-i18n="do2chonTitle">5일은 도시, 2일은 시골<br><em>그 한 장면이 모두 설명합니다</em></h2>
+        </div>
+        <div class="do2chon-detail">
+          <p data-i18n="do2chonCopy">땅을 사서 농막을 짓고, 2025년 1월 시행된 체류형 쉼터로 넓히며, 주말마다 주말농장을 가꾸는 이유가 이 그림 한 장에 담겨 있습니다. 5일은 도시에서 일하고 2일은 시골에서 흙을 만지며, 잊고 지내던 느린 하루를 되찾습니다.</p>
+          <ul class="do2chon-tags" aria-label="5도2촌의 네 가지 열쇠">
+            <li><span aria-hidden="true">🚗</span><div><b data-i18n="do2chonTag1">5도2촌</b><small data-i18n="do2chonTag1Note">5일은 도시, 2일은 시골</small></div></li>
+            <li><span aria-hidden="true">🛖</span><div><b data-i18n="do2chonTag2">농막</b><small data-i18n="do2chonTag2Note">내 땅 위의 작은 쉼표</small></div></li>
+            <li><span aria-hidden="true">🏡</span><div><b data-i18n="do2chonTag3">체류형 쉼터</b><small data-i18n="do2chonTag3Note">2025.01 시행 · 농촌 체류</small></div></li>
+            <li><span aria-hidden="true">🌱</span><div><b data-i18n="do2chonTag4">주말농장</b><small data-i18n="do2chonTag4Note">심고, 가꾸고, 나누는 주말</small></div></li>
+          </ul>
         </div>
       </div>
-
-      <section class="do2chon-story" aria-labelledby="do2chonTitle">
-        <div class="shell do2chon-grid">
-          <figure class="do2chon-figure">
-            <img src="assets/5do2chon-main.jpg" width="1365" height="2048" alt="눈 쌓인 한옥 마을에서 볏짚 더미 뒤에 숨은 세 아이, 닭장과 참새를 기다리며 긴 줄로 받쳐 둔 바구니가 있는 겨울 시골 그림" decoding="async">
-            <figcaption>
-              <strong data-i18n="do2chonCaptionTitle">볏짚 뒤에 숨은 세 아이, 그리운 시골의 겨울 오후</strong>
-              <span data-i18n="do2chonCaption">이 한 장의 그림이 5도2촌 · 농막 · 체류형 쉼터(2025.01 시행) · 주말농장을 시작하는 이유를 모두 설명합니다.</span>
-            </figcaption>
-          </figure>
-          <div class="do2chon-copy">
-            <span class="eyebrow" data-i18n="do2chonEyebrow">WHY 5도2촌 · 한 장의 그림</span>
-            <h2 id="do2chonTitle" data-i18n="do2chonTitle">5일은 도시, 2일은 시골<br><em>그 한 장면이 모두 설명합니다</em></h2>
-            <p data-i18n="do2chonCopy">땅을 사서 농막을 짓고, 2025년 1월 시행된 체류형 쉼터로 넓히며, 주말마다 주말농장을 가꾸는 이유가 이 그림 한 장에 담겨 있습니다. 5일은 도시에서 일하고 2일은 시골에서 흙을 만지며, 잊고 지내던 느린 하루를 되찾습니다.</p>
-            <ul class="do2chon-tags" aria-label="5도2촌의 네 가지 열쇠">
-              <li><span aria-hidden="true">🚗</span><div><b data-i18n="do2chonTag1">5도2촌</b><small data-i18n="do2chonTag1Note">5일은 도시, 2일은 시골</small></div></li>
-              <li><span aria-hidden="true">🛖</span><div><b data-i18n="do2chonTag2">농막</b><small data-i18n="do2chonTag2Note">내 땅 위의 작은 쉼표</small></div></li>
-              <li><span aria-hidden="true">🏡</span><div><b data-i18n="do2chonTag3">체류형 쉼터</b><small data-i18n="do2chonTag3Note">2025.01 시행 · 농촌 체류</small></div></li>
-              <li><span aria-hidden="true">🌱</span><div><b data-i18n="do2chonTag4">주말농장</b><small data-i18n="do2chonTag4Note">심고, 가꾸고, 나누는 주말</small></div></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      <div class="grass-edge" aria-hidden="true"></div>
     </section>
 
     <section class="season-postcard" aria-labelledby="seasonTitle">
