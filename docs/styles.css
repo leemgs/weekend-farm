@@ -1522,3 +1522,29 @@ body.pl-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   .photo-lightbox,.photo-open img,.photo-open{transition:none!important;animation:none!important}
 }
+
+/* ===== 5도2촌 hero story photo ===== */
+.do2chon-story { position: relative; z-index: 1; padding: 0 0 84px; }
+.do2chon-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(30px, 5vw, 68px); align-items: center; }
+.do2chon-figure { margin: 0; justify-self: end; width: 100%; max-width: 400px; padding: 13px 13px 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 rgba(36, 55, 42, .16); transform: rotate(-1.4deg); }
+.do2chon-figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 2px solid rgba(41, 64, 54, .16); }
+.do2chon-figure figcaption { padding: 14px 4px 16px; color: var(--muted); font-size: 12.5px; line-height: 1.65; text-align: center; }
+.do2chon-figure figcaption strong { display: block; margin-bottom: 3px; color: var(--green); font-size: 14px; }
+.do2chon-copy h2 { margin: 18px 0 20px; font-family: "Nanum Myeongjo", "Noto Serif KR", Georgia, serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.18; letter-spacing: -.045em; color: var(--green-deep); text-shadow: 0 2px 0 rgba(255, 255, 255, .5); }
+.do2chon-copy h2 em { display: inline-block; color: var(--green); font-style: normal; }
+.do2chon-copy > p { margin: 0; max-width: 560px; color: #4d5f54; font-size: 16px; line-height: 1.85; }
+.do2chon-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.do2chon-tags li { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--hard-sm); }
+.do2chon-tags li > span { font-size: 22px; line-height: 1; }
+.do2chon-tags b { display: block; color: var(--green-deep); font-size: 15px; font-weight: 800; }
+.do2chon-tags small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+@media (max-width: 800px) {
+  .do2chon-story { padding-bottom: 60px; }
+  .do2chon-grid { grid-template-columns: 1fr; gap: 34px; }
+  .do2chon-figure { justify-self: center; max-width: 340px; }
+  .do2chon-copy h2 { font-size: 34px; }
+}
+@media (max-width: 520px) {
+  .do2chon-figure { max-width: 300px; }
+  .do2chon-tags { grid-template-columns: 1fr; }
+}
