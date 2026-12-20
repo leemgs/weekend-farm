@@ -6,6 +6,11 @@
 
 사이트: <https://leemgs.github.io/weekend-farm/>
 
+> **나무의사(수목관리) 자격 안내는 `leemgs/life-plan`으로 통합했습니다.**
+> 이 저장소의 `docs/certifications.html`은 귀촌·은퇴 생활에 쓰는 실용 자격증(굴착기·지게차·드론·조경·산림·유기농업·화물운송)만 다루고,
+> 나무의사 상세 가이드(응시자격·IT 학·석·박사 최단 경로·양성기관·시험 전략)는
+> <https://leemgs.github.io/life-plan/work-future.html#tree-shortest> 한 곳에서 관리합니다. 자격증 페이지 상단의 허브 카드가 이 주소로 연결됩니다.
+
 ## 디렉터리 구조
 
 ```
