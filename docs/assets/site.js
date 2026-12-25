@@ -7,29 +7,38 @@
  *   브라우저에서 이뤄지므로 진짜 보안 경계로 사용하면 안 됩니다.
  *
  * 동작:
- *   1) initAuth()  — 페이지 로드 시 호출. sessionStorage에 허용 상태가 없으면
- *                    전체 화면 게이트를 띄우고 config/access.json의 digest를 읽어둡니다.
+ *   1) initAuth()  — 페이지 로드 시 호출. 공통 키(localStorage: leemgs_pages_access_v1)에
+ *                    허용된 digest 가 있으면 digest 를 확인하고 통과시키고, 없으면
+ *                    전체 화면 게이트를 띄웁니다.
  *   2) unlock(code) — 입력한 코드를 브라우저에서 SHA-256으로 해시한 뒤
- *                    access.json의 digest와 비교. 일치하면 sessionStorage에
- *                    접근 허용 상태를 기록하고 게이트를 닫습니다.
+ *                    access.json의 digest와 비교. 일치하면 일치한 digest 를 공통 키에
+ *                    기록하고 게이트를 닫습니다. leemgs.github.io 의 다른 프로젝트
+ *                    사이트와 같은 origin 이라 한 번 입력하면 브라우저를 닫았다 열거나
+ *                    다른 프로젝트로 옮겨도 다시 입력하지 않아도 됩니다.
  */
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'wf_access_granted';
+  var STORAGE_KEY = 'wf_access_granted';        // 레거시(같은 탭 유지용)
+  var SHARED_KEY = 'leemgs_pages_access_v1';   // leemgs.github.io 공통 허용 키(localStorage)
   var CONFIG_URL = 'config/access.json';
 
   var state = { digests: [], version: null, loaded: false };
 
-  /* ---- 유틸: sessionStorage 안전 접근 ---- */
-  function isGranted() {
-    try {
-      return sessionStorage.getItem(STORAGE_KEY) === 'granted';
-    } catch (e) {
-      return false;
-    }
+  /* ---- 유틸: 공통 키(localStorage) 안전 접근 (막힌 환경은 sessionStorage 폴백) ---- */
+  function readShared() {
+    try { var v = localStorage.getItem(SHARED_KEY); if (v) return String(v).toLowerCase(); } catch (e) {}
+    try { var s = sessionStorage.getItem(SHARED_KEY); if (s) return String(s).toLowerCase(); } catch (e) {}
+    return '';
   }
-  function markGranted() {
+  function isGranted() {
+    var saved = readShared();
+    return !!saved && state.digests.indexOf(saved) !== -1;
+  }
+  function markGranted(digest) {
+    var d = String(digest || '').toLowerCase();
+    try { localStorage.setItem(SHARED_KEY, d); } catch (e) { /* ignore */ }
+    try { sessionStorage.setItem(SHARED_KEY, d); } catch (e) { /* ignore */ }
     try { sessionStorage.setItem(STORAGE_KEY, 'granted'); } catch (e) { /* ignore */ }
   }
 
@@ -235,7 +244,7 @@
       })
       .then(function (hex) {
         if (state.digests.indexOf(hex) !== -1) {
-          markGranted();
+          markGranted(hex);
           removeGate();
           return true;
         }
@@ -256,15 +265,25 @@
   }
 
   function lock() {
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(SHARED_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(SHARED_KEY); sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
     initAuth();
   }
 
   function initAuth() {
-    if (isGranted()) { removeGate(); return; }
-    buildGate();
-    // digest를 미리 받아둡니다(실패해도 unlock 시 재시도).
-    loadConfig().catch(function () { /* unlock 시점에 다시 시도 */ });
+    if (!readShared()) {
+      buildGate();
+      // digest를 미리 받아둡니다(실패해도 unlock 시 재시도).
+      loadConfig().catch(function () { /* unlock 시점에 다시 시도 */ });
+      return;
+    }
+    // 공통 키가 있으면 현재 사이트의 digest 목록과 대조한 뒤 열거나 게이트를 띄운다.
+    loadConfig().then(function () {
+      if (isGranted()) removeGate();
+      else buildGate();
+    }).catch(function () {
+      buildGate();
+    });
   }
 
   window.SiteAuth = { initAuth: initAuth, unlock: unlock, lock: lock };
