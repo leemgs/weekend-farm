@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="weekend-farm logo" width="100%">
+</p>
+
 # 주말농장 아지트 (Weekend Farm Retreat)
 
 흙을 만지고 계절을 기록하는 우리만의 주말농장 아지트 — 텃밭 캘린더, 대시보드,
