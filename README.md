@@ -105,6 +105,7 @@ docs/
 - 사용자가 직접 입력한 GitHub 토큰은 sessionStorage(`weekend_farm_github_token`)에만 보관됩니다.
 - 분류: 아지트, 텃밭, 바베큐, 농기구 / 허용 확장자: jpg, jpeg, png, gif, webp, avif
 - 연도는 선택하거나 JPEG EXIF·파일명에서 자동 감지합니다.
+- 사진 목록은 커밋 기준으로 조회하며, 다른 관리자가 동시에 브랜치를 변경하면 강제 덮어쓰기 대신 커밋이 거부됩니다. 목록을 새로고침한 뒤 다시 시도하세요.
 
 ## 로컬 미리보기
 
@@ -119,9 +120,10 @@ python3 -m http.server 8000
 
 ## 점검
 
-별도의 빌드·테스트 스크립트는 없습니다. 스크립트 문법과 사진 목록은 다음으로 확인할 수 있습니다.
+빌드 과정은 없습니다. 스크립트 문법, 사진 목록 및 관리자 동시 수정 회귀 테스트는 다음으로 확인할 수 있습니다.
 
 ```bash
 for f in docs/*.js docs/assets/site.js; do node --check "$f"; done
 python3 -c "import json; json.load(open('docs/photos/manifest.json'))"
+node --test tests/admin-concurrency.test.js
 ```

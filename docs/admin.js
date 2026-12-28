@@ -52,9 +52,7 @@
     return bytesToBase64(new TextEncoder().encode(value));
   }
 
-  async function commitChanges(changes, message, onPhotoStored) {
-    const ref = await github(repoPath(`git/ref/heads/${REPO.branch}`));
-    const baseSha = ref.object.sha;
+  async function commitChanges(baseSha, changes, message, onPhotoStored) {
     const baseCommit = await github(repoPath(`git/commits/${baseSha}`));
     const treeEntries = [];
 
@@ -80,13 +78,13 @@
       method: 'POST', body: { message, tree: tree.sha, parents: [baseSha] }
     });
     await github(repoPath(`git/refs/heads/${REPO.branch}`), {
-      method: 'PATCH', body: { sha: commit.sha }
+      method: 'PATCH', body: { sha: commit.sha, force: false }
     });
   }
 
-  async function getManifest() {
+  async function getManifest(baseSha) {
     try {
-      const file = await github(repoPath(`contents/${MANIFEST}?ref=${REPO.branch}`));
+      const file = await github(repoPath(`contents/${MANIFEST}?ref=${baseSha}`));
       const binary = atob(file.content.replace(/\s/g, ''));
       const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
       return JSON.parse(new TextDecoder().decode(bytes));
@@ -255,10 +253,14 @@
   }
 
   async function updateManifest(mutator, extraChanges, message, onPhotoStored) {
-    const manifest = await getManifest();
+    // Read the manifest from the same immutable commit used to create the new tree.
+    // A concurrent branch update must fail the non-force ref update, not lose photos.
+    const ref = await github(repoPath(`git/ref/heads/${REPO.branch}`));
+    const baseSha = ref.object.sha;
+    const manifest = await getManifest(baseSha);
     mutator(manifest.photos);
     const manifestChange = { path: MANIFEST, base64: textToBase64(`${JSON.stringify(manifest, null, 2)}\n`) };
-    await commitChanges([...extraChanges, manifestChange], message, onPhotoStored);
+    await commitChanges(baseSha, [...extraChanges, manifestChange], message, onPhotoStored);
   }
 
   async function uploadPhotos() {
