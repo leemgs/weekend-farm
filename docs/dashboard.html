@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css?v=20261221a">
   <script src="assets/site.js?v=20261225-1" defer></script>
-</head>
+<style>.doc-viz{box-sizing:border-box;max-width:100%;margin:1.4rem auto;padding:1.15rem;border:1px solid #64748b;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}.doc-viz h2{margin:0 0 .8rem!important;font-size:clamp(1.05rem,2.6vw,1.45rem)!important;color:inherit!important;line-height:1.45}.doc-viz ol{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}.doc-viz li{position:relative;min-width:0;box-sizing:border-box;border:1px solid #94a3b8;border-top:4px solid #0f766e;padding:12px;border-radius:10px;background:#fff;color:#172b4d;list-style:none!important;margin:0!important}.doc-viz strong{display:block;font-size:.94rem;color:#115e59!important}.doc-viz .doc-viz-step{display:inline-block;border-radius:99px;background:#0f766e;color:white;font-weight:700;font-size:.77rem;padding:.15rem .5rem;margin-bottom:.4rem}.doc-viz p{font-size:.88rem;margin:.35rem 0 0!important;line-height:1.5;color:inherit!important}.doc-viz figcaption{font-size:.78rem;margin-top:.9rem;color:inherit;line-height:1.5}.doc-viz a{color:#075985!important;text-decoration:underline}.doc-viz a:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media(max-width:550px){.doc-viz{padding:.85rem}.doc-viz ol{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-viz li{padding:9px}}@media(max-width:350px){.doc-viz ol{grid-template-columns:1fr}}@media(prefers-color-scheme:dark){.doc-viz{background:#172033;color:#f1f5f9}.doc-viz li{background:#273449;color:#f1f5f9}.doc-viz strong,.doc-viz a{color:#99f6e4!important}}</style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
@@ -30,7 +30,9 @@
   </header>
   <main id="main" class="page-main shell dashboard-main">
     <section class="dashboard-hero">
-      <div><span class="eyebrow">Farm dashboard</span><h1 class="page-title" data-i18n="dashboardTitle">이번 달 농장 한눈에 보기</h1><p data-i18n="dashboardIntro">파종부터 수확, 사진 기록까지 이번 주말에 챙길 일을 한곳에서 확인하세요.</p></div>
+      <div><span class="eyebrow">Farm dashboard</span><h1 class="page-title" data-i18n="dashboardTitle">이번 달 농장 한눈에 보기</h1>
+<!-- Editorial visual summary: existing page, no added data. --><figure class="doc-viz" aria-label="이번 달 농작업 읽는 법"><h2>이번 달 농작업 읽는 법</h2><ol><li><span class="doc-viz-step">01</span><strong>현황</strong><p>올해 재배 작물</p></li><li><span class="doc-viz-step">02</span><strong>일정</strong><p>이번 달 농작업</p></li><li><span class="doc-viz-step">03</span><strong>관리</strong><p>농장 관리 바로가기</p></li></ol><figcaption>자료: 이 페이지의 기존 안내를 시각화한 요약입니다. <a href="https://github.com/leemgs/weekend-farm/blob/b012186303a7500dfd1fd8e6d94d596ed60398fa/docs/dashboard.html">기준 페이지 원문</a> · 최신 요건과 실제 데이터는 본문의 원문 및 공식 링크를 확인하세요.</figcaption></figure>
+<p data-i18n="dashboardIntro">파종부터 수확, 사진 기록까지 이번 주말에 챙길 일을 한곳에서 확인하세요.</p></div>
       <div class="month-badge"><small data-i18n="currentPlan">현재 농사 계획</small><strong id="dashboardMonth"></strong></div>
     </section>
     <section class="dashboard-stats" aria-label="농장 현황">
