@@ -12,6 +12,21 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css?v=20270102b">
   <script src="assets/site.js?v=20261225-1" defer></script>
+<style>
+.annual-work{background:#122033;color:#edf4f5;border:1px solid #51677b;border-radius:16px;padding:clamp(14px,3vw,24px);margin:1.8rem 0;box-sizing:border-box;line-height:1.5}
+.annual-work h2{color:#f6fafb;font-size:clamp(1.05rem,2.2vw,1.45rem);margin:0 0 .5rem}.annual-work p{color:#c5d4e1;margin:.45rem 0 .8rem}
+.annual-work-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.5rem 0 1rem;font-size:.85rem}
+.annual-work-legend span{display:inline-flex;align-items:center;gap:.35rem}.annual-work-legend i{height:.7rem;width:.9rem;display:inline-block;border-radius:.15rem}
+.annual-work-sow{background:#f2bc67}.annual-work-plant{background:#9cd8a0}.annual-work-harvest{background:#93bdf1}
+.annual-work ol{display:grid;gap:.45rem;padding:0;margin:0;list-style:none}
+.annual-work li{display:grid;grid-template-columns:4.1rem minmax(0,1fr) minmax(9.5rem,auto);align-items:center;gap:.65rem;padding:.35rem .4rem;border-radius:.4rem;min-width:0}
+.annual-work li[aria-current="date"]{outline:1px solid #9cd8a0;background:#23354a}.annual-work-month{font-weight:700;font-variant-numeric:tabular-nums}
+.annual-work-track{height:.8rem;display:flex;background:#34435a;border-radius:4px;overflow:hidden}
+.annual-work-track span{display:block;flex:0 0 auto;height:100%}.annual-work-values{font-variant-numeric:tabular-nums;text-align:right;font-size:.82rem;line-height:1.45;color:#dce8f1}
+.annual-work-source{font-size:.8rem}.annual-work-source a{color:#b5e4f7;text-decoration:underline}.annual-work a:focus-visible{outline:2px solid #f2bc67;outline-offset:3px}
+@media(max-width:600px){.annual-work li{grid-template-columns:3.4rem minmax(0,1fr);gap:.25rem .55rem}.annual-work-values{grid-column:2;text-align:left;font-size:.77rem}.annual-work-legend{font-size:.78rem}}
+@media(prefers-color-scheme:light){.annual-work{background:#f5f9f2;color:#183c2b;border-color:#b1c5ad}.annual-work h2,.annual-work p,.annual-work-values{color:#294336}.annual-work-track{background:#dce6d8}.annual-work li[aria-current="date"]{background:#e2eddc;outline-color:#426b4b}.annual-work-source a{color:#15566b}.annual-work-sow{background:#996a19}.annual-work-plant{background:#347b44}.annual-work-harvest{background:#315fa1}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -52,6 +67,14 @@
         <article class="task-card harvest"><header><span>🧺</span><div><h3 data-i18n="harvestTerm">수확</h3><small data-i18n="harvestShort">익은 작물을 거둬요</small></div></header><ul id="harvestTasks"></ul></article>
       </div>
     </section>
+<section id="annualWork" class="annual-work" aria-labelledby="annualWorkTitle">
+      <h2 id="annualWorkTitle">12개월 농작업 일정 분포</h2>
+      <p id="annualWorkNote"></p>
+      <div id="annualWorkLegend" class="annual-work-legend"></div>
+      <ol id="annualWorkRows" aria-label="월별 농작업 예정 항목"></ol>
+      <p class="annual-work-source" id="annualWorkSource">근거: <a href="calendar.html">농장 캘린더</a> / <a href="https://github.com/leemgs/weekend-farm/blob/main/docs/app.js">app.js 작물 일정 데이터</a></p>
+      <noscript>월별 막대그래프는 JavaScript를 사용합니다. <a href="calendar.html">농장 캘린더</a>를 확인하세요.</noscript>
+    </section>
     <section class="dashboard-links" aria-labelledby="quickLinksTitle">
       <div class="dashboard-section-heading"><div><span class="eyebrow">Farm records</span><h2 id="quickLinksTitle" data-i18n="quickLinks">농장 관리 바로가기</h2></div></div>
       <div class="quick-link-grid"><a href="calendar.html"><span>▦</span><div><strong data-i18n="calendarCard">텃밭 캘린더</strong><small data-i18n="calendarQuick">작물별 연간 일정을 확인하세요.</small></div><b>→</b></a><a href="gallery.html"><span>▣</span><div><strong data-i18n="gallery">사진첩</strong><small data-i18n="galleryQuick">농장의 변화를 사진으로 기록하세요.</small></div><b>→</b></a></div>
@@ -76,6 +99,6 @@
     </div>
     <div class="shell footer-base">© 2026 Weekend Farm Retreat · 바람과 햇살, 그리고 우리의 작은 아지트. <span>SESSION ACCESS · CODE GATE</span></div>
   </footer>
-  <script src="i18n.js?v=20261221a"></script><script src="app.js?v=20261221a"></script><script src="dashboard.js?v=20261221a"></script>
+  <script src="i18n.js?v=20261221a"></script><script src="app.js?v=20261221a"></script><script src="dashboard.js?v=20261221a"></script><script src="annual-work.js?v=20270102"></script>
 </body>
 </html>
