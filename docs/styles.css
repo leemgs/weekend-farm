@@ -2779,3 +2779,20 @@ body.pl-open { overflow: hidden; }
     transition-duration: .001ms !important;
   }
 }
+
+/* Contextual reading maps: paired explanation and jump-links, existing evidence only. */
+.farm-map{box-sizing:border-box;max-width:100%;margin:1.1rem 0;padding:clamp(13px,2vw,20px);border:1px solid #91a99c;border-inline-start:4px solid #257052;border-radius:14px;background:#f6faf7;color:#173c2c;overflow-wrap:anywhere;text-align:left}
+.farm-map h2{color:inherit!important;font-size:clamp(1.05rem,2vw,1.35rem)!important;line-height:1.5;margin:.3rem 0 .5rem!important}
+.farm-map p{font-size:.9rem!important;line-height:1.65!important;color:#355747!important;margin:.5rem 0!important}
+.farm-map-kicker{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#1c6447}
+.farm-map ul{box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;list-style:none!important;margin:.85rem 0!important;padding:0!important}
+.farm-map li{min-width:0;padding:0!important;margin:0!important;background:#fff;border:1px solid #c4d5cb;border-radius:10px;overflow-wrap:anywhere}
+.farm-map li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .55rem;padding:11px;color:#173c2c!important;text-decoration:none!important;line-height:1.45}
+.farm-map li a strong{font-size:.93rem;line-height:1.5}.farm-map li a span{grid-column:1/-1;grid-row:2;font-size:.8rem;line-height:1.55;color:#355747}
+.farm-map li a b{grid-column:2;grid-row:1;color:#257052}.farm-map li a:hover{background:#edf6ef;border-radius:10px}
+.farm-map a:focus-visible{outline:3px solid #257052;outline-offset:2px;border-radius:6px}
+.farm-map .farm-map-caption{font-size:.75rem!important;color:#355747!important;border-top:1px solid #c4d5cb;padding-top:.5rem}
+.farm-category-bar{display:flex;height:14px;border-radius:10px;overflow:hidden;margin:12px 0 3px;gap:3px}
+.farm-category-bar span:nth-child(1){background:#276748}.farm-category-bar span:nth-child(2){background:#b57824}.farm-category-bar span:nth-child(3){background:#4c6480}
+.farm-gallery-guide{display:flex;gap:.65rem;flex-wrap:wrap;background:#f6faf7;color:#173c2c;border:1px solid #c4d5cb;border-radius:10px;padding:.7rem 1rem;font-size:.85rem;line-height:1.55}
+.farm-gallery-guide strong{flex:none}.farm-gallery-guide span{flex:1;min-width:min(100%,180px)}
