@@ -1,0 +1,49 @@
+/* Page visuals (range bars, step strips, flows, climate schematic). Values are copied from the page text they sit next to. */
+.fv{box-sizing:border-box;max-width:100%;margin:1.2rem 0;padding:clamp(14px,2.4vw,22px);border:1px solid var(--line,#DCE1E8);border-radius:16px;background:var(--surface,#fff);color:var(--text,#1B2430);overflow-wrap:anywhere}
+.fv-kicker{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--moss,#0F766E)}
+.fv h3{margin:.25rem 0 .35rem;font-size:clamp(1.02rem,2vw,1.25rem);color:var(--ink,#0B1220)}
+.fv>p{margin:0 0 .9rem;font-size:.9rem;line-height:1.6;color:var(--muted,#5B6676)}
+.fv-cap{display:block;margin-top:.9rem;padding-top:.6rem;border-top:1px solid var(--line,#DCE1E8);font-size:.78rem;line-height:1.6;color:var(--muted,#5B6676)}
+
+/* range bars (certifications) */
+.fv-scale,.fv-row{display:grid;grid-template-columns:minmax(7.5rem,11rem) minmax(0,1fr) 6.6rem;gap:.6rem;align-items:center}
+.fv-scale{font-size:.72rem;color:var(--faint,#8792A2);margin-bottom:.2rem}
+.fv-scale .ticks{display:flex;justify-content:space-between}
+.fv-row{padding:.42rem 0;border-top:1px dashed var(--line,#DCE1E8);font-size:.86rem}
+.fv-row .nm b{display:block;color:var(--ink,#0B1220)}.fv-row .nm small{color:var(--muted,#5B6676);font-size:.74rem}
+.fv-track{position:relative;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--bg-alt,#ECEFF3) 0 calc(20% - 1px),var(--line,#DCE1E8) calc(20% - 1px) 20%)}
+.fv-track i{position:absolute;top:2px;bottom:2px;border-radius:6px;background:var(--moss,#0F766E)}
+.fv-track i.peak{background:var(--warn,#B45309)}
+.fv-track.none{background:none;border:1px dashed var(--line-strong,#C3CAD5)}
+.fv-row .val{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;font-size:.82rem}
+.fv-lv{display:inline-block;margin-left:.3rem;padding:0 .4rem;border-radius:999px;font-size:.68rem;font-weight:700;background:var(--moss-soft,#DDF2EE);color:var(--moss,#0F766E)}
+.fv-lv.mid{background:var(--warn-soft,#FEF3E2);color:var(--warn,#B45309)}
+
+/* step strip */
+.fv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.fv-steps li{position:relative;padding:12px;border:1px solid var(--line,#DCE1E8);border-top:4px solid var(--moss,#0F766E);border-radius:12px;background:var(--bg,#F4F6F8);min-width:0}
+.fv-steps li em{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--moss,#0F766E);color:#fff;font-style:normal;font-weight:800;font-size:.8rem}
+.fv-steps li b{display:block;margin:.35rem 0 .2rem;font-size:.92rem;color:var(--ink,#0B1220)}
+.fv-steps li span{display:block;font-size:.78rem;line-height:1.5;color:var(--muted,#5B6676)}
+.fv-steps li small{display:block;margin-top:.3rem;font-size:.72rem;color:var(--faint,#8792A2)}
+
+/* flow: sources -> result */
+.fv-flow{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.fv-src{display:grid;gap:8px}
+.fv-src div,.fv-node{padding:10px 12px;border-radius:12px;border:1px solid var(--line,#DCE1E8);background:var(--bg,#F4F6F8);font-size:.82rem;line-height:1.45}
+.fv-src b,.fv-node b{display:block;color:var(--ink,#0B1220);font-size:.88rem}
+.fv-node.total{border-color:var(--moss,#0F766E);background:var(--moss-soft,#DDF2EE)}
+.fv-node.minus{border-style:dashed;border-color:var(--warn,#B45309);background:var(--warn-soft,#FEF3E2)}
+.fv-arrow{font-size:1.4rem;font-weight:800;color:var(--moss,#0F766E);text-align:center}
+
+/* climate schematic */
+.fv svg{display:block;width:100%;height:auto;max-width:100%}
+.fv svg text{font-family:inherit;fill:var(--text,#1B2430)}
+.fv svg .mut{fill:var(--muted,#5B6676)}
+
+@media (max-width:640px){
+  .fv-scale,.fv-row{grid-template-columns:minmax(0,1fr) 5.6rem}
+  .fv-scale>span:first-child{display:none}.fv-scale .ticks{grid-column:1}
+  .fv-row .nm{grid-column:1/-1}.fv-track{grid-column:1}
+  .fv-flow{grid-template-columns:1fr}.fv-arrow{transform:rotate(90deg)}
+}

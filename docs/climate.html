@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css?v=20270102b">
+  <link rel="stylesheet" href="farm-visuals.css?v=20270102w">
   <script src="assets/site.js?v=20261225-1" defer></script>
 </head>
 <body>
@@ -58,6 +59,22 @@
         <p data-i18n="climateAlertCopy">현재 각국이 내놓은 온실가스 감축 약속을 모두 이행하더라도 기온은 최대 <strong>1.8℃</strong>까지 오를 수 있습니다. 1.5℃를 넘어서면 지구 시스템의 <strong>티핑 포인트(임계점)</strong>를 건드려, 되돌리기 어려운 연쇄 변화가 시작될 수 있습니다.</p>
       </div>
     </section>
+
+    <figure class="fv" lang="ko" aria-labelledby="fvGaugeTitle">
+      <span class="fv-kicker">THRESHOLD · 한계선과 전망</span>
+      <h3 id="fvGaugeTitle">1.5℃ 한계선과 최대 1.8℃ 전망</h3>
+      <svg viewBox="0 0 760 166" role="img" aria-labelledby="fvGaugeTitle fvGaugeDesc"><desc id="fvGaugeDesc">산업화 이전 대비 상승폭 축에 1.5℃ 한계선과, 감축 약속을 모두 이행해도 오를 수 있는 최대 1.8℃를 표시한 그림</desc>
+        <rect x="40" y="70" width="495" height="22" rx="6" fill="#DDF2EE"/><rect x="535" y="70" width="165" height="22" rx="6" fill="#FEE8E8"/>
+        <line x1="40" y1="92" x2="40" y2="98" stroke="#8792A2"/><text x="40" y="114" text-anchor="middle" font-size="12" class="mut">0℃</text><line x1="205" y1="92" x2="205" y2="98" stroke="#8792A2"/><text x="205" y="114" text-anchor="middle" font-size="12" class="mut">0.5℃</text><line x1="370" y1="92" x2="370" y2="98" stroke="#8792A2"/><text x="370" y="114" text-anchor="middle" font-size="12" class="mut">1℃</text><line x1="535" y1="92" x2="535" y2="98" stroke="#8792A2"/><text x="535" y="114" text-anchor="middle" font-size="12" class="mut">1.5℃</text><line x1="700" y1="92" x2="700" y2="98" stroke="#8792A2"/><text x="700" y="114" text-anchor="middle" font-size="12" class="mut">2℃</text>
+        <line x1="535" y1="40" x2="535" y2="96" stroke="#B91C1C" stroke-width="3"/>
+        <text x="527" y="36" text-anchor="end" font-size="14" font-weight="700" fill="#B91C1C">1.5℃ 한계선(임계점)</text>
+        <path d="M634,66 l-8,-14 h16 z" fill="#B45309"/><line x1="634" y1="66" x2="634" y2="92" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="634" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">최대 1.8℃</text>
+        <text x="720" y="136" text-anchor="end" font-size="12" class="mut">▲ 1.8℃ = 감축 약속을 모두 이행해도 오를 수 있는 최대치(전망)</text>
+        <text x="40" y="158" font-size="12" class="mut">산업화 이전 대비 지구 평균기온 상승폭 · 현재 관측값은 그리지 않았습니다</text>
+      </svg>
+      <small class="fv-cap">근거: 이 페이지 본문(UNEP 분석 — 1.5℃ 초과 가능성, 감축 약속을 모두 이행해도 최대 1.8℃). 전망치이며 과학적 불확실성이 있습니다.</small>
+    </figure>
 
     <!-- 지금 무슨 일이 -->
     <section aria-labelledby="climateNowTitle">
@@ -115,6 +132,23 @@
           <div><dt>왜 중요한가</dt><dd>초과 폭이 크고 오래 지속될수록 티핑 포인트를 건드릴 확률이 높아집니다. 하강 경로로 되돌리려면 지금의 감축과 <b>탄소 흡수(숲·토양)</b>가 함께 필요합니다.</dd></div>
         </dl>
       </article>
+
+      <figure class="fv" lang="ko" aria-labelledby="fvOvershootTitle">
+        <span class="fv-kicker">CONCEPT · 개념도</span>
+        <h3 id="fvOvershootTitle">초과 → 정점 → 하강, 폭과 기간이 작을수록</h3>
+        <svg viewBox="0 0 760 230" role="img" aria-labelledby="fvOvershootTitle fvOvershootDesc"><desc id="fvOvershootDesc">기온 곡선이 1.5℃ 선을 넘어 정점에 오른 뒤 다시 내려오는 개념도. 선 위에 머무는 폭과 기간을 음영으로 표시. 시점과 수치는 그리지 않음</desc>
+          <polygon points="246,112 246,109.8 252,106.8 258,103.8 264,101.0 270,98.2 276,95.6 282,93.1 288,90.8 294,88.6 300,86.6 306,84.8 312,83.1 318,81.6 324,80.3 330,79.2 336,78.3 342,77.6 348,77.1 354,76.8 360,76.7 366,76.8 372,77.0 378,77.5 384,78.1 390,79.0 396,80.0 402,81.1 408,82.4 414,83.9 420,85.5 426,87.2 432,89.0 438,91.0 444,93.0 450,95.1 456,97.2 462,99.4 468,101.6 474,103.8 480,106.0 486,108.2 492,110.4 492,112" fill="#FEE8E8"/>
+          <line x1="40" y1="112" x2="730" y2="112" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="726" y="104" text-anchor="end" font-size="13" font-weight="700" fill="#B91C1C">1.5℃</text>
+          <polyline points="60,188.6 66,187.4 72,186.0 78,184.6 84,183.1 90,181.5 96,179.8 102,178.0 108,176.1 114,174.1 120,172.0 126,169.8 132,167.5 138,165.0 144,162.5 150,159.9 156,157.1 162,154.3 168,151.4 174,148.4 180,145.3 186,142.2 192,139.0 198,135.8 204,132.5 210,129.2 216,125.9 222,122.7 228,119.4 234,116.2 240,113.0 246,109.8 252,106.8 258,103.8 264,101.0 270,98.2 276,95.6 282,93.1 288,90.8 294,88.6 300,86.6 306,84.8 312,83.1 318,81.6 324,80.3 330,79.2 336,78.3 342,77.6 348,77.1 354,76.8 360,76.7 366,76.8 372,77.0 378,77.5 384,78.1 390,79.0 396,80.0 402,81.1 408,82.4 414,83.9 420,85.5 426,87.2 432,89.0 438,91.0 444,93.0 450,95.1 456,97.2 462,99.4 468,101.6 474,103.8 480,106.0 486,108.2 492,110.4 498,112.6 504,114.7 510,116.8 516,118.8 522,120.7 528,122.6 534,124.4 540,126.1 546,127.7 552,129.3 558,130.8 564,132.1 570,133.5 576,134.7 582,135.8 588,136.9 594,137.9 600,138.9 606,139.8 612,140.6 618,141.3 624,142.0 630,142.7 636,143.3 642,143.8 648,144.3 654,144.8 660,145.2 666,145.6 672,146.0 678,146.3 684,146.7 690,146.9 696,147.2 702,147.4 708,147.7 714,147.9 720,148.0" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="246" cy="112" r="6" fill="#B45309"/><text x="232" y="98" text-anchor="end" font-size="14" font-weight="700">① 초과</text>
+          <circle cx="360" cy="76.7" r="6" fill="#B91C1C"/><text x="360" y="62.7" text-anchor="middle" font-size="14" font-weight="700">② 정점</text>
+          <circle cx="492" cy="112" r="6" fill="#0F766E"/><text x="506" y="100" font-size="14" font-weight="700">③ 하강</text>
+          <text x="360" y="98" text-anchor="middle" font-size="12" class="mut">초과 폭 × 기간</text>
+          <text x="40" y="222" font-size="12" class="mut">시간 →  (시점·폭 수치는 표시하지 않은 개념도)</text>
+        </svg>
+        <small class="fv-cap">근거: 위 카드의 UNEP 「Limiting Overshoot」 핵심 — 초과 폭이 크고 오래 지속될수록 티핑 포인트를 건드릴 확률이 높아지며, 하강에는 감축과 탄소 흡수(숲·토양)가 함께 필요합니다.</small>
+      </figure>
     </section>
 
     <!-- 전원생활과의 연결: 행복한 노후 -->
